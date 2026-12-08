@@ -1,0 +1,101 @@
+station,planned,cancelled_pct,late_pct,p90_delay
+Aachen Hbf,93830,7.97,31.65,16.0
+Aschaffenburg Hbf,63038,2.63,32.56,21.0
+Augsburg Haunstetterstraße,86012,1.83,23.3,10.0
+Augsburg Hbf,157837,2.76,24.12,14.0
+Augsburg-Hochzoll,83232,1.86,18.06,9.0
+Bamberg,84769,1.54,18.69,10.0
+Berlin Gesundbrunnen,454732,5.27,7.55,4.0
+Berlin Hauptbahnhof,485326,4.92,16.82,11.0
+Berlin Ostbahnhof,356892,5.03,9.37,5.0
+Berlin Ostkreuz,688850,5.91,6.31,4.0
+Berlin Potsdamer Platz,355388,4.0,6.82,4.0
+Berlin Südkreuz,509676,5.22,10.35,6.0
+Berlin-Lichtenberg,333146,6.36,6.35,4.0
+Berlin-Spandau,162041,4.93,22.88,17.0
+Bielefeld Hbf,96081,4.5,38.38,23.0
+Bochum Hbf,152559,5.44,31.95,21.0
+Braunschweig Hbf,102298,4.71,25.53,16.0
+Bremen Hbf,135366,3.16,30.57,17.0
+Bruchsal,127629,2.64,14.14,7.0
+Buchloe,74054,1.41,26.42,12.0
+Chemnitz Hbf,97724,0.61,6.8,4.0
+Cottbus Hbf,45912,2.02,15.96,9.0
+Darmstadt Hbf,89667,4.83,25.88,13.0
+Dortmund Hbf,220437,5.7,39.99,24.0
+Dresden Hbf,106704,2.27,22.64,13.0
+Dresden-Neustadt,175163,1.98,16.85,10.0
+Duisburg Hbf,218171,5.23,45.13,25.0
+Düren,75200,5.16,22.83,14.0
+Düsseldorf Flughafen,136889,6.28,39.87,22.0
+Düsseldorf Hbf,330267,5.11,37.82,22.0
+Düsseldorf-Bilk,165090,6.1,26.59,15.0
+Elmshorn,94812,5.53,16.12,9.0
+Erfurt Hbf,127868,2.19,30.31,21.0
+Essen Hbf,258361,7.46,36.62,21.0
+Flughafen BER,119091,3.61,10.33,6.0
+Frankfurt (Main) Hbf,519495,4.88,26.93,14.0
+Frankfurt (Main) Süd,197998,4.75,25.28,13.0
+Frankfurt (Oder),45819,4.13,13.38,8.0
+Freiburg (Breisgau) Hbf,111280,1.47,18.91,11.0
+Friedberg (Hess),91465,4.41,18.79,10.0
+Friedrichshafen Stadt,51476,4.19,17.81,9.0
+Fulda,77627,3.21,41.38,28.0
+Fürth (Bay) Hbf,114095,1.17,13.04,7.0
+Gelsenkirchen Hbf,116780,5.0,33.15,18.0
+Gießen,82504,3.46,26.61,13.0
+Göttingen,87768,4.05,36.04,25.0
+Hagen Hbf,105091,6.41,39.15,22.0
+Halle (Saale) Hbf,153361,3.36,22.62,14.0
+Hamburg Dammtor,203653,7.28,14.59,8.0
+Hamburg Hbf,583555,4.25,16.21,9.0
+Hamburg-Harburg,264842,4.48,20.21,12.0
+Hamm (Westf) Hbf,110463,4.82,44.99,30.0
+Hanau Hbf,131910,5.4,33.13,17.0
+Hannover Hbf,235809,4.74,35.02,22.0
+Herzogenrath,83142,11.75,25.09,12.0
+Hildesheim Hbf,58878,5.49,29.16,14.0
+Hof Hbf,56500,2.27,17.12,8.0
+Ingolstadt Hbf,73569,3.78,32.58,19.0
+Karlsruhe Hbf,148061,3.35,29.77,16.0
+Karlsruhe-Durlach,201297,2.56,12.51,7.0
+Kassel-Wilhelmshöhe,128767,4.04,30.82,21.0
+Kiel Hbf,63603,3.55,15.41,9.0
+Koblenz Hbf,93385,4.16,42.13,24.0
+Krefeld Hbf,67835,6.96,33.29,20.0
+Köln Hbf,384672,5.36,33.14,20.0
+Köln Messe/Deutz,318234,5.59,29.44,17.0
+Leipzig Hbf,243925,2.95,17.15,10.0
+Limburg (Lahn),43489,5.76,24.82,11.0
+Lübeck Hbf,62180,2.74,11.37,6.0
+Magdeburg Hbf,102378,4.25,40.27,18.0
+Mainz Hbf,119862,4.85,37.77,19.0
+Mannheim Hbf,196688,2.65,34.59,20.0
+Mönchengladbach Hbf,87775,6.55,35.06,19.0
+München Hbf,527896,4.91,31.37,13.0
+München-Pasing,324868,4.14,26.18,11.0
+Münster (Westf) Hbf,129257,5.11,35.65,22.0
+Neumünster,66465,4.11,19.47,11.0
+Neunkirchen (Saar) Hbf,67233,1.69,13.56,8.0
+Neuss Hbf,171897,5.55,28.69,16.0
+Nürnberg Hbf,244829,2.32,24.53,16.0
+Oberhausen Hbf,111642,5.82,38.22,18.0
+Offenburg,72588,1.59,24.86,14.0
+Osnabrück Hbf,89230,2.54,38.62,24.0
+Paderborn Hbf,55074,3.4,37.61,20.0
+Pforzheim Hbf,65096,4.16,17.93,8.0
+Potsdam Hbf,108508,5.16,10.3,6.0
+Regensburg Hbf,60975,1.87,31.42,17.0
+Rosenheim,67265,1.43,28.6,16.0
+Saarbrücken Hbf,81450,2.55,17.56,10.0
+Siegen Hbf,47133,6.61,43.71,20.0
+Singen (Hohentwiel),79143,2.27,14.47,9.0
+Stolberg (Rheinl) Hbf,97932,5.68,19.31,10.0
+Stuttgart Hbf,409916,5.98,27.18,12.0
+Stuttgart-Bad Cannstatt,213998,3.39,22.44,10.0
+Trier Hbf,54271,2.31,18.43,10.0
+Tübingen Hbf,67170,3.65,23.1,11.0
+Ulm Hbf,141446,3.65,27.59,16.0
+Wanne-Eickel Hbf,122535,3.91,29.13,14.0
+Wörth (Rhein),90527,4.24,14.96,7.0
+Würzburg Hbf,101459,2.05,29.54,23.0

@@ -1,0 +1,69 @@
+{
+ "fit_rows": 1500000,
+ "test_rows": 600000,
+ "test_late_pct": 23.92,
+ "always_average": {
+  "brier": 0.182,
+  "auc": 0.5
+ },
+ "baseline": {
+  "brier": 0.1519,
+  "auc": 0.7643
+ },
+ "model": {
+  "brier": 0.1462,
+  "auc": 0.7852
+ },
+ "calibration": [
+  {
+   "predicted": 0.0598,
+   "actual": 0.0462,
+   "n": 148244
+  },
+  {
+   "predicted": 0.1461,
+   "actual": 0.1304,
+   "n": 144450
+  },
+  {
+   "predicted": 0.248,
+   "actual": 0.2313,
+   "n": 100391
+  },
+  {
+   "predicted": 0.3467,
+   "actual": 0.3149,
+   "n": 69940
+  },
+  {
+   "predicted": 0.4479,
+   "actual": 0.4022,
+   "n": 49764
+  },
+  {
+   "predicted": 0.547,
+   "actual": 0.5025,
+   "n": 37639
+  },
+  {
+   "predicted": 0.6463,
+   "actual": 0.6132,
+   "n": 25572
+  },
+  {
+   "predicted": 0.7461,
+   "actual": 0.7196,
+   "n": 16507
+  },
+  {
+   "predicted": 0.8387,
+   "actual": 0.8141,
+   "n": 7226
+  },
+  {
+   "predicted": 0.9088,
+   "actual": 0.839,
+   "n": 267
+  }
+ ]
+}

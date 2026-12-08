@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will you make your connection?</title>
+<style>
+:root{--bg:#0a0e14;--panel:#121924;--line:#232e3f;--ink:#eef2f7;--soft:#9aa8bc;--amber:#ffc542;--red:#ff5d5d;--green:#43d19e;--blue:#6db3ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{padding:64px 0 28px}
+.kicker,.step{color:var(--amber);font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,66px);line-height:1.05;letter-spacing:-.02em;margin:12px 0 16px}
+h2{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:6px 0 8px}
+p{color:var(--soft);max-width:66ch}
+section{padding:46px 0;border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:30px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font:700 36px/1.15 ui-monospace,Consolas,monospace;color:var(--amber)}
+.stat span{color:var(--soft);font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 15px;font:inherit;font-size:14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#141000;font-weight:600}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.board{background:#05070a;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:14px;font-family:ui-monospace,Consolas,monospace}
+.row{display:grid;grid-template-columns:34px 1fr auto 74px;gap:12px;align-items:center;padding:7px 4px;border-bottom:1px solid #151c27}
+.row:last-child{border:0}
+.row.head{color:var(--soft);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flaps{display:flex;gap:2px;justify-content:flex-end}
+.flap{display:inline-block;width:18px;height:28px;line-height:28px;text-align:center;border-radius:3px;background:linear-gradient(#1d2533 49%,#05070a 49% 51%,#171e2a 51%);color:var(--amber);font-weight:700}
+.flap.turn{animation:turn .45s ease}
+@keyframes turn{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+@media (prefers-reduced-motion:reduce){.flap.turn{animation:none}}
+.cx{text-align:right;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--soft);font:12px system-ui,sans-serif}
+.readout b{display:block;font:700 44px/1.1 ui-monospace,Consolas,monospace;color:var(--amber)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--soft)}
+select,input[type=range]{width:100%;margin-top:4px}
+select{background:#05070a;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
+input[type=range]{accent-color:var(--amber);height:34px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;max-width:340px}
+.dot{aspect-ratio:1;border-radius:50%;background:var(--green);transition:background .25s}
+.dot.late{background:var(--red)}
+.dot.gone{background:transparent;border:3px solid var(--soft)}
+.verdict{font-size:20px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+th,td{text-align:right;padding:8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--soft);font-weight:500}
+ul{color:var(--soft);padding-left:20px;max-width:72ch}
+li{margin:6px 0}
+footer{padding:30px 0 60px;color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
+a{color:var(--blue)}
+@media (max-width:720px){#clock text{font-size:19px}#calib text{font-size:16px}.panel{padding:12px}.two{grid-template-columns:1fr}.row{grid-template-columns:26px 1fr auto;gap:8px}.row .cx{display:none}.flap{width:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">12 months · 100 large German stations</div>
+  <h1>Will you make<br>your connection?</h1>
+  <p id="intro"></p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section>
+  <div class="step">Platform 1 · The departure board</div>
+  <h2>Where arrivals are late most often</h2>
+  <p>Share of arrivals at least 6 minutes late. Compare within one kind of train: a station with many long-distance trains looks worse overall. The ± figure is a 95% margin: when two stations' ranges overlap, do not read much into their order.</p>
+  <div class="tabs" id="boardTabs"></div>
+  <div class="tabs" id="orderTabs"></div>
+  <div class="board" id="board" aria-live="polite"></div>
+</section>
+
+<section>
+  <div class="step">Platform 2 · The delay clock</div>
+  <h2>When arrivals run late</h2>
+  <p>Each ring is a weekday, from Monday inside to Sunday outside. Each slice is an hour. Brighter means a larger share of late arrivals. The bright small hours have far fewer trains than the afternoon. Tap or hover a slice.</p>
+  <div class="panel two"><svg id="clock" viewBox="0 0 520 520" role="img" aria-label="Late share by weekday and hour"></svg><div class="readout" id="readout"></div></div>
+</section>
+
+<section>
+  <div class="step">Platform 3 · The journey of a delay</div>
+  <h2>Later stops tend to be late more often</h2>
+  <p>Late share by the stop number of a train's journey, for arrivals at the 100 stations. Different trains reach different stop numbers, so this shows a pattern, not one train followed along its route.</p>
+  <div class="panel"><svg id="route" viewBox="0 0 900 340" role="img" aria-label="Late share by stop number"></svg><div class="legend" id="routeLegend"></div></div>
+  <h2 style="margin-top:34px">Month by month</h2>
+  <div class="panel"><svg id="months" viewBox="0 0 900 300" role="img" aria-label="Late share by month"></svg></div>
+</section>
+
+<section>
+  <div class="step">Platform 4 · Transfer checker</div>
+  <h2>Is your transfer time enough?</h2>
+  <p>Pick your arriving train and the time you have. A dot is red when that train arrived late by at least your whole transfer time.</p>
+  <div class="panel">
+    <div class="controls">
+      <label>Station<select id="station"></select></label>
+      <label>Arriving train<select id="type"></select></label>
+      <label>Time of day<select id="band"></select></label>
+      <label>Transfer time: <strong id="mins"></strong><input id="slider" type="range" min="1" max="30" value="8"></label>
+    </div>
+    <div class="two" style="margin-top:20px"><div><p class="verdict" id="verdict" aria-live="polite"></p><div class="legend"><span><i style="background:var(--green)"></i>delay shorter than your time</span><span><i style="background:var(--red)"></i>time used up</span><span><i style="border:2px solid var(--soft)"></i>cancelled</span></div><p id="sample" style="margin-top:10px;font-size:13px"></p></div><div class="dots" id="dots" aria-hidden="true"></div></div>
+  </div>
+  <p style="margin-top:12px;font-size:14px">This is a simplification. It ignores walking time and the chance that your next train is late too.</p>
+</section>
+
+<section>
+  <div class="step">Platform 5 · Prediction check</div>
+  <h2>Can lateness be predicted a day ahead?</h2>
+  <p id="modelText"></p>
+  <div class="panel two"><svg id="calib" viewBox="0 0 460 420" role="img" aria-label="Predicted risk against what happened"></svg><div><table id="scores"></table><p style="margin-top:12px;font-size:14px">Brier score: average squared error of the risk, lower is better. AUC: how well late arrivals are ranked above punctual ones, 0.5 is guessing.</p></div></div>
+</section>
+
+<section>
+  <div class="step">Platform 6 · Reality check</div>
+  <h2>Does it match Deutsche Bahn's own figures?</h2>
+  <p id="checkText"></p>
+  <div class="panel"><svg id="check" viewBox="0 0 900 320" role="img" aria-label="Long-distance on-time share compared with official figures"></svg><div class="legend" id="checkLegend"></div></div>
+  <p style="margin-top:12px;font-size:14px">On-time share (under 6 minutes late) for ICE, IC, EC and ECE. Official values from <a href="https://www.deutschebahn.com/de/konzern/konzernprofil/zahlen_fakten/puenktlichkeitswerte-6878476">Deutsche Bahn's punctuality page</a>, which counts all intermediate and final stops. The vertical axis starts at 40%.</p>
+</section>
+
+<section>
+  <div class="step">Information desk</div>
+  <h2>What these numbers can and cannot say</h2>
+  <ul id="limits"></ul>
+</section>
+
+<footer>Independent study, not affiliated with Deutsche Bahn. Data: Deutsche Bahn, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, via the <a href="https://huggingface.co/datasets/piebro/deutsche-bahn-data">piebro/deutsche-bahn-data</a> archive. Filtered and aggregated for this page.</footer>
+</div>
+<script>
+const D = /*DATA*/null, M = /*MODEL*/null, C = /*CHECK*/null;
+const $ = id => document.getElementById(id);
+const CATS = ["Long distance","Regional","S-Bahn"], COL = {"Long distance":"#ffc542","Regional":"#6db3ff","S-Bahn":"#43d19e"};
+const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const pct = v => v.toFixed(1) + "%", num = v => v.toLocaleString("en-GB");
+const el = (tag, attrs = {}, parent, text) => {
+  const svg = ["path","line","circle","text","title","polyline"].includes(tag);
+  const n = svg ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text !== undefined) n.textContent = text;
+  if (parent) parent.appendChild(n);
+  return n;
+};
+function tabs(box, names, start, pick) {
+  names.forEach(name => {
+    const b = el("button", {type:"button", "aria-pressed": name === start}, box, name);
+    b.onclick = () => { [...box.children].forEach(c => c.setAttribute("aria-pressed", c === b)); pick(name); };
+  });
+}
+
+const cat = Object.fromEntries(D.category.map(r => [r.category, r]));
+$("intro").textContent = `${num(D.overall.planned)} planned train arrivals, November 2025 to October 2026. About ${Math.round(D.overall.late_pct / 10) === 2 ? "one in four" : pct(D.overall.late_pct)} of those that ran arrived 6 minutes or more late.`;
+[[pct(D.overall.late_pct), "of arrivals were 6+ minutes late"],
+ [pct(cat["Long distance"].late_pct), "for long-distance trains"],
+ [pct(cat["S-Bahn"].late_pct), "for S-Bahn trains"],
+ [pct(D.overall.cancelled_pct), "of planned arrivals were cancelled"]].forEach(([v, t]) => {
+  const s = el("div", {class:"stat"}, $("stats")); el("b", {}, s, v); el("span", {}, s, t);
+});
+
+let boardCat = CATS[0], worst = true;
+function drawBoard() {
+  const rows = D.station.filter(r => r.category === boardCat).sort((a, b) => worst ? b.late_pct - a.late_pct : a.late_pct - b.late_pct).slice(0, 10);
+  const box = $("board"); box.textContent = "";
+  const head = el("div", {class:"row head"}, box);
+  ["#","Station","Late 6+","Cancelled"].forEach((t, i) => el("span", i === 3 ? {class:"cx"} : {}, head, t));
+  rows.forEach((r, i) => {
+    const row = el("div", {class:"row", title:`${num(r.planned)} planned arrivals`}, box);
+    el("span", {}, row, String(i + 1));
+    const name = el("span", {class:"name"}, row, r.station); el("small", {style:"display:block;color:var(--soft);font-size:11px"}, name, num(r.planned) + " arrivals · ±" + r.margin.toFixed(1) + " points");
+    const f = el("span", {class:"flaps", "aria-label":pct(r.late_pct)}, row);
+    [...pct(r.late_pct).padStart(5, " ")].forEach((c, j) => { const s = el("span", {class:"flap turn", "aria-hidden":"true"}, f, c); s.style.animationDelay = (i * 40 + j * 30) + "ms"; });
+    el("span", {class:"cx"}, row, pct(r.cancelled_pct));
+  });
+}
+tabs($("boardTabs"), CATS, boardCat, n => { boardCat = n; drawBoard(); });
+tabs($("orderTabs"), ["Most often late","Least often late"], "Most often late", n => { worst = n === "Most often late"; drawBoard(); });
+drawBoard();
+
+(function clock() {
+  const svg = $("clock"), values = D.clock.map(r => r.late_pct), lo = Math.min(...values), hi = Math.max(...values);
+  const colour = v => { const t = (v - lo) / (hi - lo); return `hsl(${18 + 30 * t} ${55 + 45 * t}% ${12 + 55 * t}%)`; };
+  const point = (r, a) => [260 + r * Math.sin(a), 260 - r * Math.cos(a)];
+  const show = r => { const box = $("readout"); box.textContent = ""; el("p", {}, box, `${DAYS[r.weekday - 1]}, ${String(r.hour).padStart(2,"0")}:00 to ${String(r.hour).padStart(2,"0")}:59`); el("b", {}, box, pct(r.late_pct)); el("p", {}, box, `late by 6+ minutes. ${pct(r.cancelled_pct)} cancelled. ${num(r.planned)} planned arrivals.`); };
+  D.clock.forEach(r => {
+    const r0 = 62 + (r.weekday - 1) * 25, r1 = r0 + 23, a0 = r.hour / 24 * 2 * Math.PI + .006, a1 = (r.hour + 1) / 24 * 2 * Math.PI - .006;
+    const [x0,y0] = point(r1,a0), [x1,y1] = point(r1,a1), [x2,y2] = point(r0,a1), [x3,y3] = point(r0,a0);
+    const p = el("path", {d:`M${x0} ${y0}A${r1} ${r1} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 0 0 ${x3} ${y3}Z`, fill:colour(r.late_pct)}, svg);
+    el("title", {}, p, `${DAYS[r.weekday-1]} ${r.hour}:00, ${pct(r.late_pct)} late`);
+    p.onmouseenter = p.onclick = () => show(r);
+  });
+  for (let h = 0; h < 24; h += 3) { const [x,y] = point(248, h / 24 * 2 * Math.PI); el("text", {x, y:y + 4, "text-anchor":"middle"}, svg, String(h).padStart(2,"0")); }
+  el("text", {x:260, y:256, "text-anchor":"middle"}, svg, `${lo.toFixed(0)}% to ${hi.toFixed(0)}%`);
+  el("text", {x:260, y:274, "text-anchor":"middle"}, svg, "late");
+  show(D.clock.reduce((a, b) => (b.planned > 20000 && b.late_pct > a.late_pct) ? b : a, D.clock.find(r => r.planned > 20000)));
+})();
+
+function axes(svg, w, h, max, step, left = 44, bottom = 30) {
+  const y = v => h - bottom - v / max * (h - bottom - 14);
+  for (let v = 0; v <= max; v += step) { el("line", {x1:left, x2:w - 10, y1:y(v), y2:y(v), stroke:"#232e3f"}, svg); el("text", {x:left - 8, y:y(v) + 4, "text-anchor":"end"}, svg, v + "%"); }
+  return y;
+}
+function fit(svg, h) {
+  const w = Math.max(280, Math.round(svg.getBoundingClientRect().width));
+  svg.textContent = ""; svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  return w;
+}
+function lines(svg, h, series, xs, labels) {
+  const w = fit(svg, h);
+  const max = Math.ceil(Math.max(...series.flatMap(s => s.points.map(p => p[1]))) / 20) * 20, y = axes(svg, w, h, max, 20);
+  const x = i => 56 + i / (xs.length - 1) * (w - 82);
+  xs.forEach((v, i) => { if (labels(v, i, w < 500)) el("text", {x:x(i), y:h - 8, "text-anchor":"middle"}, svg, labels(v, i, w < 500)); });
+  series.forEach(s => {
+    el("polyline", {points:s.points.map(p => `${x(xs.indexOf(p[0]))},${y(p[1])}`).join(" "), fill:"none", stroke:COL[s.name], "stroke-width":3}, svg);
+    s.points.forEach(p => { const c = el("circle", {cx:x(xs.indexOf(p[0])), cy:y(p[1]), r:4, fill:COL[s.name]}, svg); el("title", {}, c, `${s.name}, ${p[0]}: ${pct(p[1])} late`); });
+  });
+}
+const series = (rows, key) => CATS.map(c => ({name:c, points:rows.filter(r => r.category === c).map(r => [r[key], r.late_pct])}));
+const positions = [...new Set(D.route.map(r => r.position))].sort((a, b) => a - b);
+const drawRoute = () => lines($("route"), 300, series(D.route, "position"), positions, (v, i, narrow) => (v === 1 || v % 5 === 0) ? (narrow ? String(v) : "stop " + v) : "");
+const monthKeys = [...new Set(D.month.map(r => r.month))].sort();
+const drawMonths = () => lines($("months"), 280, series(D.month, "month"), monthKeys, (v, i, narrow) => i % (narrow ? 3 : 2) === 0 ? new Date(v + "-15").toLocaleString("en-GB", {month:"short", year:"2-digit"}) : "");
+CATS.forEach(c => { const s = el("span", {}, $("routeLegend")); el("i", {style:"background:" + COL[c]}, s); s.append(c); });
+
+const station = $("station"), type = $("type"), band = $("band");
+const fill = (sel, items, want) => { sel.textContent = ""; items.forEach(i => el("option", {value:i}, sel, i)); sel.value = items.includes(want) ? want : items[0]; };
+function dots() {
+  const mins = +$("slider").value, g = D.transfer[station.value][type.value][band.value];
+  const [n, gone] = g, late = g[1 + mins];
+  const nGone = Math.round(100 * gone / n), nLate = Math.min(100 - nGone, Math.round(100 * late / n));
+  $("mins").textContent = mins + " min";
+  const box = $("dots"); box.textContent = "";
+  for (let i = 0; i < 100; i++) el("div", {class:"dot" + (i < nLate ? " late" : i >= 100 - nGone ? " gone" : "")}, box);
+  $("verdict").textContent = `Of 100 planned ${type.value} arrivals, about ${nLate} used up ${[8,11,18].includes(mins) ? "an" : "a"} ${mins}-minute transfer through delay, and about ${nGone} were cancelled.`;
+  $("sample").textContent = `Based on ${num(n)} planned arrivals. Exact shares: ${pct(100 * late / n)} late by ${mins}+ minutes, ${pct(100 * gone / n)} cancelled.`;
+}
+function bands() { fill(band, Object.keys(D.transfer[station.value][type.value]).sort((a, b) => a === "All day" ? -1 : b === "All day" ? 1 : 0), band.value); dots(); }
+function types() { const t = D.transfer[station.value]; fill(type, Object.keys(t).sort((a, b) => t[b]["All day"][0] - t[a]["All day"][0]).filter(k => t[k]["All day"]), type.value || "ICE"); bands(); }
+fill(station, Object.keys(D.transfer).sort((a, b) => a.localeCompare(b, "de")), "Köln Hbf");
+type.value = ""; station.onchange = types; type.onchange = bands; band.onchange = dots; $("slider").oninput = dots;
+types(); if ([...type.options].some(o => o.value === "ICE")) { type.value = "ICE"; bands(); }
+
+(function model() {
+  const gain = 100 * (1 - M.model.brier / M.baseline.brier);
+  $("modelText").textContent = `I tested a gradient boosting model on September and October 2026, after it had learned only from earlier months. Its error is ${gain.toFixed(1)}% lower than simply using each train group's past late rate. The gain is modest because past records already explain most of what can be known a day ahead.`;
+  const t = $("scores");
+  [["Method","Brier","AUC"],["Always the average", M.always_average.brier, M.always_average.auc],["Past late rate (baseline)", M.baseline.brier, M.baseline.auc],["Model", M.model.brier, M.model.auc]].forEach((r, i) => { const tr = el("tr", {}, t); r.forEach(c => el(i ? "td" : "th", {}, tr, typeof c === "number" ? c.toFixed(3) : c)); });
+  const svg = $("calib"), x = v => 50 + v * 390, y = v => 370 - v * 350;
+  for (let v = 0; v <= 1.001; v += .2) { el("line", {x1:50, x2:440, y1:y(v), y2:y(v), stroke:"#232e3f"}, svg); el("text", {x:42, y:y(v) + 4, "text-anchor":"end"}, svg, Math.round(v * 100) + "%"); el("text", {x:x(v), y:390, "text-anchor":"middle"}, svg, Math.round(v * 100) + "%"); }
+  el("line", {x1:x(0), y1:y(0), x2:x(1), y2:y(1), stroke:"#9aa8bc", "stroke-dasharray":"5 5"}, svg);
+  el("polyline", {points:M.calibration.map(c => `${x(c.predicted)},${y(c.actual)}`).join(" "), fill:"none", stroke:"#ffc542", "stroke-width":3}, svg);
+  M.calibration.forEach(c => { const p = el("circle", {cx:x(c.predicted), cy:y(c.actual), r:5, fill:"#ffc542"}, svg); el("title", {}, p, `Predicted ${pct(100 * c.predicted)}, happened ${pct(100 * c.actual)}, ${num(c.n)} arrivals`); });
+  el("text", {x:245, y:412, "text-anchor":"middle"}, svg, "predicted risk (dashed line = perfect)");
+  el("text", {x:54, y:14}, svg, "what happened");
+})();
+
+function drawCheck() {
+  const svg = $("check"), w = fit(svg, 320), y = v => 290 - (v - 40) / 30 * 270, x = i => 60 + i / (C.length - 1) * (w - 88);
+  $("checkLegend").textContent = "";
+  for (let v = 40; v <= 70; v += 5) { el("line", {x1:48, x2:w - 10, y1:y(v), y2:y(v), stroke:"#232e3f"}, svg); el("text", {x:40, y:y(v) + 4, "text-anchor":"end"}, svg, v + "%"); }
+  C.forEach((r, i) => { if (i % (w < 500 ? 3 : 2) === 0) el("text", {x:x(i), y:312, "text-anchor":"middle"}, svg, new Date(r.month + "-15").toLocaleString("en-GB", {month:"short", year:"2-digit"})); });
+  [["official_long","Official, whole network","#eef2f7"],["all_stations_long","This data, all stations","#ffc542"],["hubs_long","This data, 100 large stations","#ff5d5d"]].forEach(([key, name, colour]) => {
+    el("polyline", {points:C.map((r, i) => `${x(i)},${y(r[key])}`).join(" "), fill:"none", stroke:colour, "stroke-width":3}, svg);
+    C.forEach((r, i) => { const c = el("circle", {cx:x(i), cy:y(r[key]), r:4, fill:colour}, svg); el("title", {}, c, `${name}, ${r.month}: ${pct(r[key])}`); });
+    const s = el("span", {}, $("checkLegend")); el("i", {style:"background:" + colour}, s); s.append(name);
+  });
+  const gap = key => (C.reduce((a, r) => a + r.official_long - r[key], 0) / C.length).toFixed(1);
+  $("checkText").textContent = `The months rise and fall together. Across all stations in the archive this data is on average ${gap("all_stations_long")} points below the official figure, and at the 100 large stations ${gap("hubs_long")} points below. Choosing large stations causes part of the gap, and I cannot explain the rest.`;
+}
+let drawnAt = 0;
+function drawWide() { drawnAt = innerWidth; drawRoute(); drawMonths(); drawCheck(); }
+drawWide();
+addEventListener("resize", () => { if (innerWidth !== drawnAt) drawWide(); });
+
+[`"Late" means 6 or more minutes after the planned arrival, among arrivals that were not cancelled. This is not Deutsche Bahn's official punctuality figure.`,
+ "The actual time is the last value recorded in the archive. Where no later update was captured, it may differ from what really happened.",
+ "Covers 100 stations chosen by number of long-distance and regional arrivals, not the whole network. Rail replacement buses are excluded.",
+ `${num(D.gaps.hours)} hours that the archive largely missed were removed (${num(D.gaps.arrivals)} arrivals).`,
+ "One year of data. It cannot show long-term trends or why a delay happened.",
+ `Hidden as too small: station groups under ${num(D.minimum.board)} planned arrivals on the board, and under ${num(D.minimum.transfer)} in the transfer checker.`, "The ± margins treat whole days as independent. Neighbouring days are often alike, so true uncertainty may be somewhat larger."].forEach(t => el("li", {}, $("limits"), t));
+</script>
+</body>
+</html>

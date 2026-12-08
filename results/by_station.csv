@@ -1,0 +1,225 @@
+station,category,planned,cancelled_pct,late_pct,p90_delay
+Aachen Hbf,Long distance,8406,3.9,56.1,32.0
+Aachen Hbf,Regional,78827,8.74,29.6,15.0
+Aachen Hbf,S-Bahn,6597,4.02,23.78,10.0
+Aschaffenburg Hbf,Long distance,16130,3.5,52.66,39.0
+Aschaffenburg Hbf,Regional,46908,2.33,25.73,14.0
+Augsburg Haunstetterstraße,Regional,86012,1.83,23.3,10.0
+Augsburg Hbf,Long distance,43138,4.87,38.94,33.0
+Augsburg Hbf,Regional,114699,1.97,18.71,9.0
+Augsburg-Hochzoll,Regional,83232,1.86,18.06,9.0
+Bamberg,Long distance,14167,4.91,36.74,31.0
+Bamberg,Regional,62904,0.89,15.77,8.0
+Bamberg,S-Bahn,7698,0.7,10.68,6.0
+Berlin Gesundbrunnen,Long distance,19324,6.81,47.87,38.0
+Berlin Gesundbrunnen,Regional,50127,2.95,20.87,11.0
+Berlin Gesundbrunnen,S-Bahn,385281,5.5,3.78,3.0
+Berlin Hauptbahnhof,Long distance,90279,6.49,47.85,43.0
+Berlin Hauptbahnhof,Regional,128947,3.66,21.44,12.0
+Berlin Hauptbahnhof,S-Bahn,266100,4.99,4.2,3.0
+Berlin Ostbahnhof,Long distance,16684,5.74,52.95,49.0
+Berlin Ostbahnhof,Regional,43948,4.57,23.35,14.0
+Berlin Ostbahnhof,S-Bahn,296260,5.06,4.84,3.0
+Berlin Ostkreuz,Long distance,3133,2.87,31.25,19.0
+Berlin Ostkreuz,Regional,99856,4.38,18.86,10.0
+Berlin Ostkreuz,S-Bahn,585861,6.18,3.99,3.0
+Berlin Potsdamer Platz,Regional,104272,3.3,14.24,8.0
+Berlin Potsdamer Platz,S-Bahn,251113,4.29,3.7,3.0
+Berlin Südkreuz,Long distance,55013,5.03,46.72,42.0
+Berlin Südkreuz,Regional,96720,2.7,13.93,8.0
+Berlin Südkreuz,S-Bahn,357943,5.93,3.7,3.0
+Berlin-Lichtenberg,Regional,70142,7.39,13.27,7.0
+Berlin-Lichtenberg,S-Bahn,261206,6.1,4.33,3.0
+Berlin-Spandau,Long distance,47717,6.47,47.0,41.0
+Berlin-Spandau,Regional,71269,2.64,17.52,10.0
+Berlin-Spandau,S-Bahn,43055,7.01,5.28,4.0
+Bielefeld Hbf,Long distance,21850,8.01,60.51,43.0
+Bielefeld Hbf,Regional,74231,3.47,32.18,16.0
+Bochum Hbf,Long distance,31954,7.7,54.55,42.0
+Bochum Hbf,Regional,80574,4.23,31.43,18.0
+Bochum Hbf,S-Bahn,40031,6.07,15.3,8.0
+Braunschweig Hbf,Long distance,24578,9.35,49.53,32.0
+Braunschweig Hbf,Regional,77720,3.24,18.42,11.0
+Bremen Hbf,Long distance,25243,5.32,45.54,39.0
+Bremen Hbf,Regional,110123,2.67,27.23,13.0
+Bruchsal,Long distance,8082,13.03,25.69,18.0
+Bruchsal,Regional,75776,1.67,8.89,5.0
+Bruchsal,S-Bahn,43771,2.39,21.38,10.0
+Buchloe,Long distance,4850,1.34,49.72,30.0
+Buchloe,Regional,69204,1.41,24.79,11.0
+Chemnitz Hbf,Regional,97181,0.59,6.57,4.0
+Cottbus Hbf,Regional,45789,2.0,15.82,9.0
+Darmstadt Hbf,Long distance,13391,10.71,34.26,27.0
+Darmstadt Hbf,Regional,60846,4.25,25.74,13.0
+Darmstadt Hbf,S-Bahn,15430,2.02,19.8,9.0
+Dortmund Hbf,Long distance,43720,6.24,67.35,50.0
+Dortmund Hbf,Regional,127713,5.13,38.36,19.0
+Dortmund Hbf,S-Bahn,49004,6.69,19.78,9.0
+Dresden Hbf,Long distance,17453,4.07,52.65,43.0
+Dresden Hbf,Regional,25087,1.74,23.24,13.0
+Dresden Hbf,S-Bahn,64164,1.99,14.42,8.0
+Dresden-Neustadt,Long distance,26802,5.2,36.9,31.0
+Dresden-Neustadt,Regional,71005,1.19,15.11,9.0
+Dresden-Neustadt,S-Bahn,77356,1.59,11.77,6.0
+Duisburg Hbf,Long distance,52110,6.58,55.93,40.0
+Duisburg Hbf,Regional,136771,5.19,44.92,23.0
+Duisburg Hbf,S-Bahn,29290,2.98,27.59,12.0
+Düren,Regional,58511,4.09,19.29,12.0
+Düren,S-Bahn,16199,8.75,35.66,16.0
+Düsseldorf Flughafen,Long distance,11334,10.32,54.74,44.0
+Düsseldorf Flughafen,Regional,89683,6.8,43.33,23.0
+Düsseldorf Flughafen,S-Bahn,35872,3.7,27.11,12.0
+Düsseldorf Hbf,Long distance,57403,5.95,57.11,42.0
+Düsseldorf Hbf,Regional,131723,5.18,44.1,24.0
+Düsseldorf Hbf,S-Bahn,141141,4.7,24.24,12.0
+Düsseldorf-Bilk,Regional,92461,6.32,30.14,18.0
+Düsseldorf-Bilk,S-Bahn,72629,5.81,22.09,11.0
+Elmshorn,Regional,94802,5.53,16.12,9.0
+Erfurt Hbf,Long distance,51667,3.74,44.69,37.0
+Erfurt Hbf,Regional,76201,1.13,20.81,10.0
+Essen Hbf,Long distance,39905,7.73,56.1,43.0
+Essen Hbf,Regional,108300,8.95,44.02,21.0
+Essen Hbf,S-Bahn,110156,5.89,22.65,12.0
+Flughafen BER,Long distance,4296,3.93,39.18,21.0
+Flughafen BER,Regional,69353,2.04,13.09,7.0
+Flughafen BER,S-Bahn,45442,5.97,3.17,2.0
+Frankfurt (Main) Hbf,Long distance,74047,5.29,51.2,36.0
+Frankfurt (Main) Hbf,Regional,135368,5.39,35.56,17.0
+Frankfurt (Main) Hbf,S-Bahn,310080,4.56,17.44,9.0
+Frankfurt (Main) Süd,Long distance,12567,8.0,49.62,45.0
+Frankfurt (Main) Süd,Regional,80076,4.12,33.02,15.0
+Frankfurt (Main) Süd,S-Bahn,105355,4.84,16.54,8.0
+Frankfurt (Oder),Long distance,7122,1.67,32.51,28.0
+Frankfurt (Oder),Regional,38697,4.58,9.76,5.0
+Freiburg (Breisgau) Hbf,Long distance,23752,3.41,41.97,37.0
+Freiburg (Breisgau) Hbf,Regional,40872,0.92,17.98,9.0
+Freiburg (Breisgau) Hbf,S-Bahn,46656,0.97,8.27,5.0
+Friedberg (Hess),Regional,75126,4.42,18.76,10.0
+Friedberg (Hess),S-Bahn,14896,3.51,17.16,10.800000000001091
+Friedrichshafen Stadt,Regional,51066,4.18,17.77,9.0
+Fulda,Long distance,45980,3.78,46.26,35.0
+Fulda,Regional,31647,2.4,34.4,18.0
+Fürth (Bay) Hbf,Regional,67410,1.29,15.87,8.0
+Fürth (Bay) Hbf,S-Bahn,46534,0.97,8.82,5.0
+Gelsenkirchen Hbf,Long distance,12610,9.33,67.14,48.0
+Gelsenkirchen Hbf,Regional,88010,4.98,31.69,15.0
+Gelsenkirchen Hbf,S-Bahn,16160,1.75,16.35,8.0
+Gießen,Regional,79753,3.03,26.39,12.0
+Göttingen,Long distance,47825,4.24,44.92,34.0
+Göttingen,Regional,39943,3.82,25.45,13.0
+Hagen Hbf,Long distance,10998,10.38,76.75,47.0
+Hagen Hbf,Regional,73616,5.46,37.85,19.0
+Hagen Hbf,S-Bahn,20477,7.67,24.34,13.0
+Halle (Saale) Hbf,Long distance,33564,5.61,43.2,34.0
+Halle (Saale) Hbf,Regional,40935,1.66,24.78,13.0
+Halle (Saale) Hbf,S-Bahn,78862,3.29,12.94,7.0
+Hamburg Dammtor,Long distance,20106,7.51,39.1,38.0
+Hamburg Dammtor,Regional,50396,11.94,22.1,11.0
+Hamburg Dammtor,S-Bahn,133151,5.49,8.32,5.0
+Hamburg Hbf,Long distance,65265,7.28,45.46,40.0
+Hamburg Hbf,Regional,90088,7.27,27.48,13.0
+Hamburg Hbf,S-Bahn,428202,3.15,9.68,5.0
+Hamburg-Harburg,Long distance,39183,4.6,41.9,38.0
+Hamburg-Harburg,Regional,71766,4.99,26.67,14.0
+Hamburg-Harburg,S-Bahn,153893,4.21,11.72,6.0
+Hamm (Westf) Hbf,Long distance,26304,7.48,59.22,46.5
+Hamm (Westf) Hbf,Regional,84159,3.99,40.7,25.0
+Hanau Hbf,Long distance,15532,4.58,51.48,40.0
+Hanau Hbf,Regional,95909,5.69,30.2,14.0
+Hanau Hbf,S-Bahn,20469,4.65,32.81,16.0
+Hannover Hbf,Long distance,79486,5.32,52.05,40.0
+Hannover Hbf,Regional,144044,4.43,26.86,14.0
+Hannover Hbf,S-Bahn,12279,4.68,21.47,9.0
+Herzogenrath,Regional,82502,11.72,25.0,12.0
+Hildesheim Hbf,Long distance,11477,7.55,54.8,30.0
+Hildesheim Hbf,Regional,45499,5.04,22.46,10.0
+Hof Hbf,Regional,56500,2.27,17.12,8.0
+Ingolstadt Hbf,Long distance,19355,4.13,35.81,31.0
+Ingolstadt Hbf,Regional,54214,3.65,31.43,16.0
+Karlsruhe Hbf,Long distance,38258,4.52,48.83,36.0
+Karlsruhe Hbf,Regional,78873,2.88,23.08,10.0
+Karlsruhe Hbf,S-Bahn,30930,3.09,23.65,11.0
+Karlsruhe-Durlach,Regional,160317,2.49,11.59,6.0
+Karlsruhe-Durlach,S-Bahn,40223,2.59,16.07,8.0
+Kassel-Wilhelmshöhe,Long distance,48805,4.33,44.84,35.0
+Kassel-Wilhelmshöhe,Regional,79962,3.87,22.3,12.0
+Kiel Hbf,Regional,61292,3.23,14.08,8.0
+Koblenz Hbf,Long distance,13846,7.47,65.27,44.0
+Koblenz Hbf,Regional,79539,3.58,38.26,21.0
+Krefeld Hbf,Regional,67033,6.84,33.14,19.0
+Köln Hbf,Long distance,53505,6.49,63.51,49.0
+Köln Hbf,Regional,180919,5.3,31.75,18.0
+Köln Hbf,S-Bahn,150248,5.02,24.16,12.0
+Köln Messe/Deutz,Long distance,19542,5.47,45.45,35.0
+Köln Messe/Deutz,Regional,148818,5.71,32.93,19.0
+Köln Messe/Deutz,S-Bahn,149874,5.5,23.88,12.0
+Leipzig Hbf,Long distance,38371,4.74,42.0,36.0
+Leipzig Hbf,Regional,52646,2.48,20.04,11.0
+Leipzig Hbf,S-Bahn,152908,2.67,10.04,6.0
+Limburg (Lahn),Regional,43489,5.76,24.82,11.0
+Lübeck Hbf,Regional,60988,2.51,11.22,6.0
+Magdeburg Hbf,Long distance,14263,9.04,55.09,36.0
+Magdeburg Hbf,Regional,73241,3.68,39.95,16.0
+Magdeburg Hbf,S-Bahn,14874,2.47,28.61,12.0
+Mainz Hbf,Long distance,13034,9.18,55.49,39.0
+Mainz Hbf,Regional,69465,4.91,40.13,20.0
+Mainz Hbf,S-Bahn,37363,3.22,27.63,12.0
+Mannheim Hbf,Long distance,66840,3.51,50.59,38.0
+Mannheim Hbf,Regional,30521,4.28,32.53,14.0
+Mannheim Hbf,S-Bahn,99327,1.57,24.66,10.0
+Mönchengladbach Hbf,Regional,68639,6.05,38.58,21.0
+Mönchengladbach Hbf,S-Bahn,17609,7.98,19.91,10.0
+München Hbf,Long distance,57594,4.55,50.28,43.0
+München Hbf,Regional,125372,2.79,35.72,17.0
+München Hbf,S-Bahn,344930,5.74,26.55,9.0
+München-Pasing,Long distance,28357,5.49,34.61,30.0
+München-Pasing,Regional,104850,2.17,24.09,12.0
+München-Pasing,S-Bahn,191661,5.01,26.11,9.0
+Münster (Westf) Hbf,Long distance,24091,4.88,61.69,47.0
+Münster (Westf) Hbf,Regional,105166,5.16,29.66,15.0
+Neumünster,Long distance,5372,9.66,38.9,35.0
+Neumünster,Regional,61093,3.63,17.87,9.0
+Neunkirchen (Saar) Hbf,Regional,67233,1.69,13.56,8.0
+Neuss Hbf,Regional,99503,5.52,32.78,19.0
+Neuss Hbf,S-Bahn,72147,5.55,22.89,11.0
+Nürnberg Hbf,Long distance,64044,3.83,42.91,36.0
+Nürnberg Hbf,Regional,76602,2.24,31.66,15.0
+Nürnberg Hbf,S-Bahn,104183,1.45,8.29,5.0
+Oberhausen Hbf,Long distance,10608,6.08,65.04,40.0
+Oberhausen Hbf,Regional,89110,5.82,36.87,17.0
+Oberhausen Hbf,S-Bahn,11924,5.62,24.61,10.0
+Offenburg,Long distance,18518,3.27,45.12,38.0
+Offenburg,Regional,54069,1.02,18.08,9.0
+Osnabrück Hbf,Long distance,22471,3.85,54.63,43.0
+Osnabrück Hbf,Regional,66759,2.1,33.33,17.0
+Paderborn Hbf,Regional,52315,3.13,36.61,19.0
+Pforzheim Hbf,Long distance,4013,15.08,32.01,23.0
+Pforzheim Hbf,Regional,58287,3.43,17.03,8.0
+Potsdam Hbf,Regional,64329,1.88,11.11,6.0
+Potsdam Hbf,S-Bahn,41678,9.94,6.32,4.0
+Regensburg Hbf,Long distance,4204,2.09,58.11,54.0
+Regensburg Hbf,Regional,56771,1.85,29.44,15.0
+Rosenheim,Long distance,23865,1.62,37.58,29.0
+Rosenheim,Regional,43400,1.32,23.68,11.0
+Saarbrücken Hbf,Long distance,3880,6.21,36.36,27.200000000000273
+Saarbrücken Hbf,Regional,77569,2.37,16.66,9.0
+Siegen Hbf,Regional,45485,6.22,42.55,20.0
+Singen (Hohentwiel),Long distance,11990,3.55,24.6,15.0
+Singen (Hohentwiel),Regional,67153,2.04,12.69,7.0
+Stolberg (Rheinl) Hbf,Regional,96886,5.71,19.3,10.0
+Stuttgart Hbf,Long distance,50541,5.53,50.34,36.0
+Stuttgart Hbf,Regional,109278,3.73,35.08,16.0
+Stuttgart Hbf,S-Bahn,250097,7.05,18.84,8.0
+Stuttgart-Bad Cannstatt,Regional,96819,2.73,25.65,13.0
+Stuttgart-Bad Cannstatt,S-Bahn,117177,3.94,19.75,8.0
+Trier Hbf,Regional,54271,2.31,18.43,10.0
+Tübingen Hbf,Regional,67167,3.65,23.1,11.0
+Ulm Hbf,Long distance,34887,4.54,40.65,32.0
+Ulm Hbf,Regional,106554,3.36,23.37,12.0
+Wanne-Eickel Hbf,Long distance,5934,7.97,62.15,36.0
+Wanne-Eickel Hbf,Regional,100466,4.04,28.44,14.0
+Wanne-Eickel Hbf,S-Bahn,16135,1.62,22.01,10.0
+Wörth (Rhein),Regional,75039,4.09,14.73,7.0
+Wörth (Rhein),S-Bahn,15488,4.97,16.08,8.0
+Würzburg Hbf,Long distance,40150,2.95,46.58,42.0
+Würzburg Hbf,Regional,61309,1.46,18.55,10.0

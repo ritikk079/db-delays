@@ -1,0 +1,43 @@
+train_type,category,planned,cancelled_pct,late_pct,p90_delay
+ABR,Regional,47970,1.6,21.19,11.0
+ARV,Regional,357257,2.45,25.43,13.0
+AVG,Regional,239430,2.22,10.75,6.0
+BRB,Regional,243223,1.55,19.18,9.0
+CAN,Regional,35690,1.81,24.97,12.0
+CB,Regional,47292,0.45,2.63,2.0
+EC,Long distance,29020,2.54,44.37,43.0
+ECE,Long distance,22581,3.71,49.38,36.0
+ENO,Regional,32451,2.25,22.2,10.0
+ERB,Regional,258211,4.2,29.29,15.0
+FLX,Long distance,51454,8.7,58.2,62.0
+HLB,Regional,321601,4.49,26.31,13.0
+IC,Long distance,242358,9.0,49.31,35.0
+ICE,Long distance,1558574,5.25,48.36,38.0
+ME,Regional,115819,4.63,31.14,16.0
+MEX,Regional,22496,1.71,30.02,13.0
+MRB,Regional,62245,1.23,10.68,6.0
+NBE,Regional,99275,6.87,13.38,7.0
+NEB,Regional,68297,10.11,9.42,5.0
+NJ,Long distance,49446,3.96,54.28,72.0
+NWB,Regional,131028,2.29,27.83,13.0
+NX,Regional,619779,6.6,44.14,27.0
+OE,Regional,197176,3.22,16.29,9.0
+R,Regional,67553,2.16,17.92,9.0
+RB,Regional,1401981,4.15,20.01,10.0
+RE,Regional,2247710,3.94,28.97,15.0
+RJ,Long distance,31941,2.63,47.74,40.0
+RRB,Regional,81734,12.79,37.45,20.0
+RSM,Regional,29190,3.18,34.69,14.0
+RTB,Regional,25931,1.69,7.41,5.0
+S,S-Bahn,6453885,4.86,12.76,7.0
+SBB,Regional,38665,1.82,5.61,3.0
+SBH,Regional,102529,4.93,22.28,11.0
+SWE,Regional,64787,0.82,20.08,9.0
+TL,Regional,25952,1.63,12.23,7.0
+TLX,Regional,21077,1.68,14.38,9.0
+TR,Regional,43799,3.99,40.93,23.0
+VIA,Regional,302770,4.17,34.11,16.0
+WFB,Regional,45586,3.67,33.87,18.0
+ag,Regional,94617,2.2,21.63,10.0
+erx,Regional,81187,2.8,14.28,8.0
+vlx,Regional,119303,2.58,25.06,15.0
