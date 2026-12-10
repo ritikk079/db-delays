@@ -1,6 +1,0 @@
-Will you make your connection? I looked at 16.4 million planned train arrivals at 100 large German stations.
-
-For ICE trains arriving at Köln Hbf, 52% of planned arrivals were at least 8 minutes late, which is enough to use up an 8-minute transfer.
-
-Independent study, not affiliated with Deutsche Bahn. Data: Deutsche Bahn, CC BY 4.0.
-https://ritikk079.github.io/db-delays/
