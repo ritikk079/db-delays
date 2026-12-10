@@ -27,6 +27,7 @@ def from_source(station, train_type):
 
 
 class PageNumbers(unittest.TestCase):
+    @unittest.skipUnless(any((ROOT / "data").glob("data-*.parquet")), "source data missing: run python download.py")
     def test_transfer_checker_matches_source(self):
         for station, kind in (("Köln Hbf", "ICE"), ("Hannover Hbf", "RE")):
             planned, cancelled, delay = from_source(station, kind)
