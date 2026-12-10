@@ -1,5 +1,7 @@
 # Will you make your connection? Reliability at 100 large German stations
 
+**[Watch the launch video](https://ritikk079.github.io/assets/video/db.mp4)**
+
 I built an interactive page ([`index.html`](index.html)) from 16.4 million planned train arrivals, November 2025 to October 2026.
 
 **[Open the live page](https://ritikk079.github.io/db-delays/)**
